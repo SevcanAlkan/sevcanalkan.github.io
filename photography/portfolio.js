@@ -1,67 +1,218 @@
 (function () {
-    const header = document.querySelector(".portfolio-header");
-    const flickrFeedUrl = "https://api.flickr.com/services/feeds/photoset.gne";
-    let feedRequestCount = 0;
+    document.documentElement.classList.add("has-js");
 
-    function updateHeader() {
-        if (header) {
-            header.classList.toggle("is-scrolled", window.scrollY > 24);
+    const mobileQuery = window.matchMedia("(max-width: 960px)");
+    const feedUrl = "https://api.flickr.com/services/feeds/photoset.gne";
+    let requestCount = 0;
+
+    function setupIcons() {
+        // Lucide icons (ISC license): https://lucide.dev/license
+        const icons = {
+            menu: '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M4 6h16M4 18h16"/></svg>',
+            close: '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+            previous:
+                '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+            next: '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+            grid: '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>',
+        };
+        const menuButton = document.querySelector(".mobile-menu-button");
+        const closeButton = document.querySelector(".mobile-menu-close");
+
+        if (menuButton) {
+            menuButton.innerHTML = icons.menu + "<span>Collections</span>";
+            menuButton.title = "Open collections";
+        }
+        if (closeButton) {
+            closeButton.innerHTML = icons.close;
+            closeButton.title = "Close collections";
+        }
+        document.querySelectorAll(".viewer-previous").forEach(function (button) {
+            button.innerHTML = icons.previous;
+            button.title = button.getAttribute("aria-label") || "Previous";
+        });
+        document.querySelectorAll(".viewer-next").forEach(function (button) {
+            button.innerHTML = icons.next;
+            button.title = button.getAttribute("aria-label") || "Next";
+        });
+        document.querySelectorAll(".thumb-toggle").forEach(function (button) {
+            button.innerHTML = icons.grid;
+            button.setAttribute("aria-label", "Show thumbnails");
+            button.title = "Show thumbnails";
+        });
+    }
+
+    function setupMenu() {
+        const opener = document.querySelector(".mobile-menu-button");
+        const drawer = document.querySelector(".nav-drawer");
+        const closer = document.querySelector(".mobile-menu-close");
+        const background = Array.from(
+            document.querySelectorAll("main, .portfolio-footer, .portfolio-brand, .mobile-menu-button"),
+        );
+
+        if (!opener || !drawer || !closer) {
+            return;
+        }
+
+        let lastFocus = null;
+
+        function isOpen() {
+            return mobileQuery.matches && drawer.classList.contains("is-open");
+        }
+
+        function setBackgroundInert(inert) {
+            background.forEach(function (element) {
+                element.inert = inert;
+            });
+        }
+
+        function closeMenu(options) {
+            const restoreFocus = !options || options.restoreFocus !== false;
+
+            drawer.classList.remove("is-open");
+            drawer.removeAttribute("role");
+            drawer.removeAttribute("aria-modal");
+            opener.setAttribute("aria-expanded", "false");
+            document.body.classList.remove("is-menu-open");
+            setBackgroundInert(false);
+
+            if (restoreFocus && mobileQuery.matches && lastFocus) {
+                lastFocus.focus();
+            }
+        }
+
+        function openMenu() {
+            if (!mobileQuery.matches) {
+                return;
+            }
+
+            lastFocus = document.activeElement;
+            drawer.classList.add("is-open");
+            drawer.setAttribute("role", "dialog");
+            drawer.setAttribute("aria-label", "Collections");
+            drawer.setAttribute("aria-modal", "true");
+            opener.setAttribute("aria-expanded", "true");
+            document.body.classList.add("is-menu-open");
+            setBackgroundInert(true);
+            closer.focus();
+        }
+
+        opener.addEventListener("click", openMenu);
+        closer.addEventListener("click", function () {
+            closeMenu();
+        });
+        drawer.addEventListener("click", function (event) {
+            if (isOpen() && event.target.closest("a")) {
+                closeMenu({ restoreFocus: false });
+            }
+        });
+        drawer.addEventListener("keydown", function (event) {
+            if (!isOpen()) {
+                return;
+            }
+
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closeMenu();
+                return;
+            }
+
+            if (event.key !== "Tab") {
+                return;
+            }
+
+            const focusable = Array.from(drawer.querySelectorAll("a[href], button:not([disabled])"));
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
+
+        function handleBreakpointChange() {
+            if (!mobileQuery.matches) {
+                const closeHadFocus = document.activeElement === closer;
+                closeMenu({ restoreFocus: false });
+                lastFocus = null;
+                if (closeHadFocus) {
+                    drawer.querySelector('a[aria-current="page"], a[href]').focus();
+                }
+            }
+        }
+
+        if (typeof mobileQuery.addEventListener === "function") {
+            mobileQuery.addEventListener("change", handleBreakpointChange);
+        } else {
+            mobileQuery.addListener(handleBreakpointChange);
         }
     }
 
-    function buildFlickrSize(url, suffix) {
+    function sizedImage(url, suffix) {
         return url.replace(/_[a-z0-9]+(?=\.[a-z]+(?:\?|$))/i, "_" + suffix);
     }
 
-    function buildPhotoSources(item, fallbackImage) {
+    function photoSources(item) {
         const original = item && item.media && item.media.m ? item.media.m : "";
         const sources = original
-            ? [
-                  buildFlickrSize(original, "k"),
-                  buildFlickrSize(original, "h"),
-                  buildFlickrSize(original, "b"),
-                  buildFlickrSize(original, "c"),
-                  buildFlickrSize(original, "z"),
-                  original,
-                  fallbackImage
-              ]
-            : [fallbackImage];
+            ? [sizedImage(original, "k"), sizedImage(original, "h"), sizedImage(original, "b"), original]
+            : [];
 
         return sources.filter(function (source, index) {
             return source && sources.indexOf(source) === index;
         });
     }
 
-    function applyImageSources(image, sources) {
-        let sourceIndex = 0;
+    function loadUsableImage(sources, onSuccess, onFailure) {
+        let index = 0;
+        const candidate = new Image();
+        let finished = false;
+        const timeoutId = window.setTimeout(function () {
+            finish(onFailure);
+        }, 15000);
 
-        if (!image || sources.length === 0) {
-            return;
+        function finish(handler, source) {
+            if (finished) {
+                return;
+            }
+            finished = true;
+            window.clearTimeout(timeoutId);
+            candidate.onload = null;
+            candidate.onerror = null;
+            handler(source);
         }
 
-        function tryNextSource() {
-            sourceIndex += 1;
-
-            if (sourceIndex < sources.length) {
-                image.src = sources[sourceIndex];
+        function tryNext() {
+            if (index >= sources.length) {
+                finish(onFailure);
                 return;
             }
 
-            image.removeEventListener("error", tryNextSource);
+            candidate.src = sources[index];
+            index += 1;
         }
 
-        image.addEventListener("error", tryNextSource);
-        image.src = sources[sourceIndex];
+        candidate.onload = function () {
+            finish(onSuccess, candidate.src);
+        };
+        candidate.onerror = tryNext;
+        tryNext();
+        return function () {
+            finish(function () {});
+            candidate.removeAttribute("src");
+        };
     }
 
-    function loadAlbumFeed(albumId, onSuccess, onFailure) {
-        const requestNumber = ++feedRequestCount;
-        const callbackName = "portfolioFlickrFeed" + Date.now() + "_" + requestNumber;
+    function loadFeed(albumId, onSuccess, onFailure) {
+        const callbackName = "portfolioFeed" + Date.now() + "_" + ++requestCount;
         const script = document.createElement("script");
         let finished = false;
-        let timeoutId = 0;
+        let timeoutId;
 
-        function finish(handler, payload, preserveCallback) {
+        function finish(handler, value, preserveCallback) {
             if (finished) {
                 return;
             }
@@ -69,335 +220,322 @@
             finished = true;
             window.clearTimeout(timeoutId);
             script.remove();
-
             if (preserveCallback) {
+                // Removing a JSONP script does not always stop a late response.
                 window[callbackName] = function () {};
             } else {
                 delete window[callbackName];
             }
-
-            handler(payload);
+            handler(value);
         }
 
         window[callbackName] = function (feed) {
-            finish(onSuccess, feed, false);
+            finish(onSuccess, feed);
         };
-
-        script.async = true;
         script.src =
-            flickrFeedUrl +
+            feedUrl +
             "?nsid=199418410@N04&set=" +
             encodeURIComponent(albumId) +
             "&lang=en-us&format=json&jsoncallback=" +
-            encodeURIComponent(callbackName) +
-            "&_=" +
-            Date.now();
+            encodeURIComponent(callbackName);
         script.addEventListener("error", function () {
             finish(onFailure, null, true);
         });
-        document.body.appendChild(script);
-
+        script.async = true;
         timeoutId = window.setTimeout(function () {
             finish(onFailure, null, true);
         }, 12000);
+        document.body.appendChild(script);
     }
 
-    function syncTopicCovers() {
-        const panels = document.querySelectorAll(".work-panel[data-flickr-album]");
+    function setupViewer() {
+        const shell = document.querySelector(".series-shell");
 
-        panels.forEach(function (panel) {
-            const albumId = panel.getAttribute("data-flickr-album");
-            const image = panel.querySelector("img");
+        if (!shell) {
+            return;
+        }
 
-            if (!albumId || !image) {
+        const image = shell.querySelector(".viewer-image");
+        const caption = shell.querySelector(".viewer-caption");
+        const count = shell.querySelector(".viewer-count");
+        const previous = shell.querySelector(".viewer-previous");
+        const next = shell.querySelector(".viewer-next");
+        const toggle = shell.querySelector(".thumb-toggle");
+        const tray = shell.querySelector(".thumbnail-tray");
+        const frame = shell.querySelector(".viewer-frame");
+        const feedStatus = shell.querySelector(".series-status");
+        const status = shell.querySelector(".viewer-message") || document.createElement("p");
+        const albumId = document.body.dataset.flickrAlbum;
+        const albumUrl = document.body.dataset.albumUrl || "/photography/";
+        const seriesTitle = document.body.dataset.seriesTitle || "Photography";
+        const limit = Number.parseInt(document.body.dataset.photoLimit || "24", 10);
+        const isSelectedWork = shell.classList.contains("selected-work");
+        tray.id = "viewerThumbnails";
+        toggle.setAttribute("aria-controls", tray.id);
+        let items = [{ title: image.alt, link: albumUrl, media: { m: image.currentSrc || image.src } }];
+        let activeIndex = 0;
+        let renderGeneration = 0;
+        let cancelImageLoad = null;
+
+        status.classList.add("viewer-message");
+        status.setAttribute("aria-live", "polite");
+        status.hidden = true;
+        frame.appendChild(status);
+        if (feedStatus) {
+            feedStatus.setAttribute("role", "status");
+        }
+
+        if (isSelectedWork) {
+            items = Array.from(tray.querySelectorAll("button")).map(function (button) {
+                return {
+                    title: button.dataset.title,
+                    link: button.dataset.href,
+                    media: { m: button.dataset.src },
+                };
+            });
+        }
+
+        function setStatus(message, destination) {
+            if (!status) {
                 return;
             }
 
-            const fallbackImage = image.getAttribute("src") || "";
-            loadAlbumFeed(
-                albumId,
-                function (feed) {
-                    const firstPhoto = feed && Array.isArray(feed.items) ? feed.items[0] : null;
+            status.textContent = message;
+            if (destination) {
+                status.appendChild(document.createTextNode(" "));
+                const link = document.createElement("a");
+                link.href = destination;
+                link.textContent = isSelectedWork ? "View collection" : "View on Flickr";
+                if (!isSelectedWork) {
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                }
+                status.appendChild(link);
+            }
+            status.hidden = !message;
+        }
 
-                    if (!firstPhoto) {
+        function updateText(item, label) {
+            if (isSelectedWork) {
+                shell.querySelector("h1").textContent = label;
+                caption.textContent = label + " · ";
+                const link = document.createElement("a");
+                link.href = item.link;
+                link.textContent = "View collection";
+                caption.appendChild(link);
+            } else {
+                caption.textContent = label;
+            }
+
+            count.textContent = activeIndex + 1 + " / " + items.length;
+            previous.disabled = activeIndex === 0;
+            next.disabled = activeIndex === items.length - 1;
+            Array.from(tray.children).forEach(function (button, index) {
+                button.setAttribute("aria-current", String(index === activeIndex));
+            });
+        }
+
+        function render() {
+            const generation = ++renderGeneration;
+            const item = items[activeIndex];
+            const label = (item.title || "").trim() || seriesTitle + " photograph by Sevcan Alkan";
+            const sources = photoSources(item);
+
+            if (cancelImageLoad) {
+                cancelImageLoad();
+            }
+            updateText(item, label);
+            setStatus("Loading photograph…");
+            frame.setAttribute("aria-busy", "true");
+            cancelImageLoad = loadUsableImage(
+                sources,
+                function (source) {
+                    if (generation !== renderGeneration) {
                         return;
                     }
 
-                    const title = (firstPhoto.title || "").trim();
-                    if (title) {
-                        image.alt = title;
+                    image.src = source;
+                    image.alt = label;
+                    image.hidden = false;
+                    frame.setAttribute("aria-busy", "false");
+                    setStatus("");
+                },
+                function () {
+                    if (generation !== renderGeneration) {
+                        return;
                     }
 
-                    image.dataset.liveCover = "true";
-                    applyImageSources(image, buildPhotoSources(firstPhoto, fallbackImage));
+                    const destination = isSelectedWork ? item.link : albumUrl;
+                    image.hidden = true;
+                    frame.setAttribute("aria-busy", "false");
+                    setStatus("This photograph is unavailable.", destination);
                 },
-                function () {}
             );
+        }
+
+        function move(step) {
+            const target = activeIndex + step;
+
+            if (target >= 0 && target < items.length) {
+                activeIndex = target;
+                render();
+            }
+        }
+
+        function bindThumbnailButtons() {
+            Array.from(tray.querySelectorAll("button")).forEach(function (button, index) {
+                button.type = "button";
+                button.setAttribute("aria-label", "Show " + (items[index].title || "photograph " + (index + 1)));
+                button.addEventListener("click", function () {
+                    activeIndex = index;
+                    render();
+                });
+            });
+        }
+
+        previous.addEventListener("click", function () {
+            move(-1);
         });
-    }
+        next.addEventListener("click", function () {
+            move(1);
+        });
+        toggle.addEventListener("click", function () {
+            const opening = tray.hidden;
+            tray.hidden = !opening;
+            toggle.setAttribute("aria-expanded", String(opening));
+            toggle.setAttribute("aria-label", opening ? "Hide thumbnails" : "Show thumbnails");
+            toggle.title = opening ? "Hide thumbnails" : "Show thumbnails";
+        });
+        shell.addEventListener("keydown", function (event) {
+            if (event.target !== shell || event.altKey || event.ctrlKey || event.metaKey) {
+                return;
+            }
+            if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                move(-1);
+            } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                move(1);
+            }
+        });
 
-    function setupTopicRail() {
-        const rail = document.querySelector(".topic-rail");
+        let touchStartX = 0;
+        let touchStartY = 0;
+        frame.addEventListener(
+            "touchstart",
+            function (event) {
+                touchStartX = event.changedTouches[0].clientX;
+                touchStartY = event.changedTouches[0].clientY;
+            },
+            { passive: true },
+        );
+        frame.addEventListener(
+            "touchend",
+            function (event) {
+                const delta = event.changedTouches[0].clientX - touchStartX;
+                const verticalDelta = event.changedTouches[0].clientY - touchStartY;
 
-        if (!rail) {
+                if (Math.abs(delta) > 50 && Math.abs(delta) > Math.abs(verticalDelta) * 1.5) {
+                    move(delta > 0 ? -1 : 1);
+                }
+            },
+            { passive: true },
+        );
+
+        bindThumbnailButtons();
+        render();
+
+        if (!albumId) {
             return;
         }
 
-        const links = Array.from(rail.querySelectorAll("a[href^='#']"));
-        const trigger = rail.querySelector(".topic-rail-trigger");
-        const track = rail.querySelector(".topic-rail-track");
-        const hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)");
-        const topics = links
-            .map(function (link) {
-                return {
-                    link: link,
-                    panel: document.getElementById(link.hash.slice(1))
-                };
-            })
-            .filter(function (topic) {
-                return topic.panel;
-            });
-        let updatePending = false;
-        let hideTimer = 0;
-        let pointerInside = false;
+        loadFeed(
+            albumId,
+            function (feed) {
+                const photos = feed && Array.isArray(feed.items) ? feed.items.slice(0, limit) : [];
 
-        function setRailVisibility(isVisible) {
-            rail.classList.toggle("is-visible", isVisible);
-
-            if (trigger) {
-                trigger.setAttribute("aria-expanded", String(isVisible));
-                trigger.setAttribute("aria-label", isVisible ? "Hide photography topics" : "Show photography topics");
-            }
-        }
-
-        function scheduleRailHide(delay) {
-            window.clearTimeout(hideTimer);
-            hideTimer = window.setTimeout(function () {
-                if (!pointerInside && !rail.contains(document.activeElement)) {
-                    setRailVisibility(false);
-                }
-            }, delay);
-        }
-
-        function revealRail(delay) {
-            setRailVisibility(true);
-            scheduleRailHide(delay);
-        }
-
-        function updateActiveTopic() {
-            const marker = window.innerHeight * 0.48;
-            let activeTopic = topics[0];
-
-            topics.forEach(function (topic) {
-                if (topic.panel.getBoundingClientRect().top <= marker) {
-                    activeTopic = topic;
-                }
-            });
-
-            topics.forEach(function (topic) {
-                if (topic === activeTopic) {
-                    topic.link.setAttribute("aria-current", "location");
-                } else {
-                    topic.link.removeAttribute("aria-current");
-                }
-            });
-
-            if (track) {
-                const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-                const progress = Math.min(1, Math.max(0, window.scrollY / scrollRange));
-                const availableHeight = Math.max(0, rail.clientHeight - 24);
-                const trackHeight = track.getBoundingClientRect().height;
-                const overflow = Math.max(0, trackHeight - availableHeight);
-                const spareSpace = Math.max(0, availableHeight - trackHeight);
-                const travel = overflow > 0 ? overflow : Math.min(18, spareSpace);
-                const drift = (0.5 - progress) * travel;
-
-                track.style.setProperty("--topic-rail-drift", drift.toFixed(2) + "px");
-            }
-
-            updatePending = false;
-        }
-
-        function requestTopicUpdate() {
-            if (updatePending) {
-                return;
-            }
-
-            updatePending = true;
-            window.requestAnimationFrame(updateActiveTopic);
-        }
-
-        function handleTopicScroll() {
-            revealRail(1600);
-            requestTopicUpdate();
-        }
-
-        rail.addEventListener("pointerenter", function () {
-            if (!hoverCapable.matches) {
-                return;
-            }
-
-            pointerInside = true;
-            window.clearTimeout(hideTimer);
-            setRailVisibility(true);
-        });
-        rail.addEventListener("pointerleave", function () {
-            if (!hoverCapable.matches) {
-                return;
-            }
-
-            pointerInside = false;
-            scheduleRailHide(1100);
-        });
-        rail.addEventListener("focusin", function () {
-            window.clearTimeout(hideTimer);
-            setRailVisibility(true);
-        });
-        rail.addEventListener("focusout", function () {
-            scheduleRailHide(1100);
-        });
-
-        if (trigger) {
-            trigger.addEventListener("click", function () {
-                if (!hoverCapable.matches) {
-                    setRailVisibility(true);
-                    trigger.blur();
-                    scheduleRailHide(2600);
+                if (photos.length === 0) {
+                    feedStatus.hidden = false;
                     return;
                 }
 
-                const willOpen = !rail.classList.contains("is-visible");
-                setRailVisibility(willOpen);
+                items = photos;
+                activeIndex = 0;
+                tray.innerHTML = "";
+                items.forEach(function (item, index) {
+                    const button = document.createElement("button");
+                    const thumbnail = document.createElement("img");
+                    const source = item.media && item.media.m;
 
-                if (willOpen) {
-                    scheduleRailHide(2400);
-                }
-            });
-        }
-
-        links.forEach(function (link) {
-            link.addEventListener("pointerup", function () {
-                link.blur();
-                scheduleRailHide(1600);
-            });
-        });
-
-        rail.addEventListener("keydown", function (event) {
-            if (event.key === "Escape") {
-                setRailVisibility(false);
-                trigger?.focus();
-            }
-        });
-
-        updateActiveTopic();
-        window.addEventListener("scroll", handleTopicScroll, { passive: true });
-        window.addEventListener("resize", requestTopicUpdate);
+                    button.type = "button";
+                    button.setAttribute("aria-label", "Show photograph " + (index + 1));
+                    thumbnail.alt = "";
+                    thumbnail.loading = "lazy";
+                    if (source) {
+                        thumbnail.onerror = function () {
+                            thumbnail.onerror = null;
+                            thumbnail.src = source;
+                        };
+                        thumbnail.src = sizedImage(source, "q");
+                    }
+                    button.appendChild(thumbnail);
+                    tray.appendChild(button);
+                });
+                bindThumbnailButtons();
+                feedStatus.hidden = true;
+                render();
+            },
+            function () {
+                feedStatus.hidden = false;
+            },
+        );
     }
 
-    updateHeader();
-    window.addEventListener("scroll", updateHeader, { passive: true });
-    syncTopicCovers();
-    setupTopicRail();
+    function setupLegacyHashes() {
+        const shell = document.querySelector(".selected-work");
 
-    const gallery = document.getElementById("seriesGallery");
-    const status = document.getElementById("seriesStatus");
-    const albumId = document.body.getAttribute("data-flickr-album");
-
-    if (!gallery || !status || !albumId) {
-        return;
-    }
-
-    const seriesTitle = document.body.getAttribute("data-series-title") || "Photography";
-    const albumUrl = document.body.getAttribute("data-album-url") || "https://www.flickr.com/photos/sevcan-alkan/";
-    const limit = Number.parseInt(document.body.getAttribute("data-photo-limit") || "24", 10);
-    const fallbackImage = document.body.getAttribute("data-cover-image") || "";
-    let settled = false;
-
-    function makePhoto(item, index) {
-        const figure = document.createElement("figure");
-        figure.className = "series-photo";
-
-        const link = document.createElement("a");
-        link.href = item.link || albumUrl;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-
-        const title = (item.title || "").trim();
-        const alt = title || seriesTitle + " photograph by Sevcan Alkan";
-        link.setAttribute("aria-label", "Open " + alt + " on Flickr");
-
-        const image = document.createElement("img");
-        image.alt = alt;
-        image.decoding = "async";
-        image.loading = index < 2 ? "eager" : "lazy";
-
-        applyImageSources(image, buildPhotoSources(item, fallbackImage));
-        link.appendChild(image);
-        figure.appendChild(link);
-
-        if (title) {
-            const caption = document.createElement("figcaption");
-            caption.textContent = title;
-            figure.appendChild(caption);
-        }
-
-        return figure;
-    }
-
-    function updateSeriesCover(item) {
-        const heroImage = document.querySelector(".series-hero > img");
-
-        if (!heroImage || !item) {
+        if (!shell) {
             return;
         }
 
-        const title = (item.title || "").trim();
-        if (title) {
-            heroImage.alt = title;
-        }
+        const hashes = [
+            "topic-a1-motor-park",
+            "topic-red-bull-showrun",
+            "topic-plane-spotting",
+            "topic-boeing-787",
+            "topic-bias-2025",
+            "topic-bus-spotting",
+            "topic-train-spotting",
+            "topic-animals",
+            "topic-landscape",
+            "topic-space",
+            "topic-architecture",
+            "topic-analog",
+        ];
 
-        heroImage.dataset.liveCover = "true";
-        applyImageSources(heroImage, buildPhotoSources(item, fallbackImage));
-    }
-
-    function finishWithFallback(message) {
-        if (settled) {
-            return;
-        }
-
-        settled = true;
-        status.hidden = false;
-        status.innerHTML =
-            message +
-            ' <a href="' +
-            albumUrl +
-            '" target="_blank" rel="noopener noreferrer">View the complete album on Flickr</a>.';
-    }
-
-    loadAlbumFeed(
-        albumId,
-        function (feed) {
-            if (settled) {
+        function applyHash() {
+            if (window.location.hash === "#work") {
+                shell.focus({ preventScroll: true });
+                shell.scrollIntoView({ block: "start" });
                 return;
             }
 
-            const items = feed && Array.isArray(feed.items) ? feed.items.slice(0, limit) : [];
+            const index = hashes.indexOf(window.location.hash.slice(1));
+            const button = shell.querySelectorAll(".thumbnail-tray button")[index];
 
-            if (items.length === 0) {
-                finishWithFallback("The live collection is temporarily unavailable.");
-                return;
+            if (button) {
+                button.click();
+                shell.focus({ preventScroll: true });
+                shell.scrollIntoView({ block: "start" });
             }
-
-            settled = true;
-            updateSeriesCover(items[0]);
-            gallery.innerHTML = "";
-            items.forEach(function (item, index) {
-                gallery.appendChild(makePhoto(item, index));
-            });
-            status.hidden = true;
-        },
-        function () {
-            finishWithFallback("The live collection is temporarily unavailable.");
         }
-    );
+
+        applyHash();
+        window.addEventListener("hashchange", applyHash);
+    }
+
+    setupIcons();
+    setupMenu();
+    setupViewer();
+    setupLegacyHashes();
 })();

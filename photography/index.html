@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
         <title>Sevcan Alkan Photography</title>
         <meta
             name="description"
@@ -12,147 +12,327 @@
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Sevcan Alkan Photography" />
         <meta property="og:title" content="Sevcan Alkan Photography" />
-        <meta property="og:description" content="Aviation and motorsport photography by Sevcan Alkan, based in Sofia, Bulgaria." />
+        <meta
+            property="og:description"
+            content="Aviation and motorsport photography by Sevcan Alkan, based in Sofia, Bulgaria."
+        />
         <meta property="og:url" content="https://sevcanalkan.com/photography/" />
         <meta property="og:image" content="https://live.staticflickr.com/65535/55455662787_ae176728fd_b.jpg" />
         <meta property="og:image:alt" content="Yellow Mercedes-AMG CLS 63 at A1 Motor Park" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Sevcan Alkan Photography" />
-        <meta name="twitter:description" content="Aviation and motorsport photography by Sevcan Alkan, based in Sofia, Bulgaria." />
+        <meta
+            name="twitter:description"
+            content="Aviation and motorsport photography by Sevcan Alkan, based in Sofia, Bulgaria."
+        />
         <meta name="twitter:image" content="https://live.staticflickr.com/65535/55455662787_ae176728fd_b.jpg" />
         <meta name="twitter:image:alt" content="Yellow Mercedes-AMG CLS 63 at A1 Motor Park" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
             rel="stylesheet"
         />
         <link rel="stylesheet" href="./portfolio.css" />
     </head>
     <body class="portfolio-body portfolio-home">
         <header class="portfolio-header" role="banner">
-            <nav class="portfolio-nav" aria-label="Primary">
-                <a class="portfolio-brand" href="./" aria-current="page">
-                    Sevcan Alkan <span>Photography</span>
+            <nav class="portfolio-nav" aria-label="Photography">
+                <a class="portfolio-brand" href="/photography/">
+                    Sevcan Alkan
+                    <span> Photography </span>
                 </a>
-                <div class="portfolio-links">
-                    <a href="#work">Work</a>
-                    <a href="./about/">About</a>
-                    <a href="./licensing/">Licensing</a>
-                    <a href="./contact/">Contact</a>
+                <button class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="collectionMenu">
+                    Collections
+                </button>
+                <div class="nav-drawer" id="collectionMenu">
+                    <button class="mobile-menu-close" type="button" aria-label="Close collections">×</button>
+                    <div class="collection-nav">
+                        <a href="/photography/" aria-current="page"> Selected work </a>
+                        <section class="collection-group">
+                            <h2>Motorsport</h2>
+                            <ul>
+                                <li>
+                                    <a href="/photography/motorsports/a1-motor-park/"> A1 Motor Park </a>
+                                </li>
+                                <li>
+                                    <a href="/photography/motorsports/red-bull-showrun/"> Red Bull Showrun </a>
+                                </li>
+                            </ul>
+                        </section>
+                        <section class="collection-group">
+                            <h2>Aviation</h2>
+                            <ul>
+                                <li>
+                                    <a href="/photography/aviation/plane-spotting/"> Plane Spotting </a>
+                                </li>
+                                <li>
+                                    <a href="/photography/aviation/boeing-787-dreamliner/"> Boeing 787 Dreamliner </a>
+                                </li>
+                                <li>
+                                    <a href="/photography/aviation/bias-2025/"> BIAS 2025 </a>
+                                </li>
+                            </ul>
+                        </section>
+                        <section class="collection-group">
+                            <h2>Transport</h2>
+                            <ul>
+                                <li>
+                                    <a href="/photography/transport/bus-spotting/"> Bus Spotting </a>
+                                </li>
+                                <li>
+                                    <a href="/photography/transport/train-spotting/"> Train Spotting </a>
+                                </li>
+                            </ul>
+                        </section>
+                        <section class="collection-group">
+                            <h2>Nature &amp; Sky</h2>
+                            <ul>
+                                <li>
+                                    <a href="/photography/nature-sky/animals/"> Animals </a>
+                                </li>
+                                <li>
+                                    <a href="/photography/nature-sky/landscape/"> Landscape </a>
+                                </li>
+                                <li>
+                                    <a href="/photography/nature-sky/space/"> Space </a>
+                                </li>
+                            </ul>
+                        </section>
+                        <section class="collection-group">
+                            <h2>Visual Studies</h2>
+                            <ul>
+                                <li>
+                                    <a href="/photography/visual-studies/architecture/"> Architecture </a>
+                                </li>
+                                <li>
+                                    <a href="/photography/visual-studies/analog-photography/"> Analog Photography </a>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+                    <div class="portfolio-links">
+                        <a href="/photography/about/"> About </a>
+                        <a href="/photography/licensing/"> Licensing </a>
+                        <a href="/photography/contact/"> Contact </a>
+                        <a href="/"> Main website </a>
+                    </div>
+                    <div class="sidebar-footer">
+                        <a href="https://www.instagram.com/sevcan.alkan/" target="_blank" rel="noopener noreferrer">
+                            Instagram
+                        </a>
+                        <a href="https://www.flickr.com/photos/sevcan-alkan/" target="_blank" rel="noopener noreferrer">
+                            Flickr
+                        </a>
+                    </div>
                 </div>
             </nav>
         </header>
-
-        <nav class="topic-rail" aria-label="Photography topics">
-            <button class="topic-rail-trigger" type="button" aria-label="Show photography topics" aria-expanded="false"></button>
-            <div class="topic-rail-track">
-                <a href="#topic-a1-motor-park">A1 Motor Park</a>
-                <a href="#topic-red-bull-showrun">Red Bull Showrun</a>
-                <a href="#topic-plane-spotting">Plane Spotting</a>
-                <a href="#topic-boeing-787">Boeing 787</a>
-                <a href="#topic-bias-2025">BIAS 2025</a>
-                <a href="#topic-bus-spotting">Bus Spotting</a>
-                <a href="#topic-train-spotting">Train Spotting</a>
-                <a href="#topic-animals">Animals</a>
-                <a href="#topic-landscape">Landscape</a>
-                <a href="#topic-space">Space</a>
-                <a href="#topic-architecture">Architecture</a>
-                <a href="#topic-analog">Analog</a>
-            </div>
-        </nav>
-
         <main>
-            <section class="home-hero" aria-labelledby="homeTitle">
-                <div class="home-hero-copy">
-                    <p class="home-kicker">Photography / Sofia, Bulgaria</p>
-                    <h1 id="homeTitle">Sevcan Alkan</h1>
-                    <p class="home-location">Aviation and motorsport photography.</p>
+            <section class="series-shell selected-work" tabindex="0" aria-label="Selected work viewer">
+                <div class="viewer-heading">
+                    <div>
+                        <p class="viewer-kicker">Selected work</p>
+                        <h1>A1 Motor Park</h1>
+                    </div>
                 </div>
-            </section>
-
-            <section id="work" aria-label="Photography topics">
-                <div class="work-group">
-                    <header class="work-group-header"><p>01 / Topics</p><h2>Motorsport</h2></header>
-                    <a class="work-panel" id="topic-a1-motor-park" href="./motorsports/a1-motor-park/" data-flickr-album="72177720335068850">
-                        <img src="https://live.staticflickr.com/65535/55455662862_80f8081b91_b.jpg" alt="Yellow Mercedes-AMG CLS 63 at A1 Motor Park" width="1024" height="1024" loading="lazy" />
-                        <div class="work-panel-copy"><span class="work-panel-number">01</span><p class="work-kicker">Track Days</p><h3>A1 Motor Park</h3><p class="work-summary">Track-day speed, preparation, and action at the circuit.</p></div>
-                    </a>
-                    <a class="work-panel" id="topic-red-bull-showrun" href="./motorsports/red-bull-showrun/" data-flickr-album="72177720327279526">
-                        <img src="https://live.staticflickr.com/65535/54629524534_3c13916932_b.jpg" alt="Red Bull Showrun motorsport action" width="1024" height="683" loading="lazy" />
-                        <div class="work-panel-copy"><span class="work-panel-number">02</span><p class="work-kicker">Showrun</p><h3>Red Bull Showrun</h3><p class="work-summary">A focused record of the Red Bull Showrun, from machines to crowd energy.</p></div>
-                    </a>
+                <div class="viewer-frame">
+                    <img
+                        class="viewer-image"
+                        src="https://live.staticflickr.com/65535/55455662862_80f8081b91_b.jpg"
+                        alt="Yellow Mercedes-AMG CLS 63 at A1 Motor Park"
+                        loading="eager"
+                    />
                 </div>
-
-                <div class="work-group">
-                    <header class="work-group-header"><p>02 / Topics</p><h2>Aviation</h2></header>
-                    <a class="work-panel" id="topic-plane-spotting" href="./aviation/plane-spotting/" data-flickr-album="72177720335068865">
-                        <img src="https://live.staticflickr.com/65535/55107271800_dddc9fe4a7_b.jpg" alt="Commercial aircraft photographed while plane spotting" width="1024" height="683" loading="lazy" />
-                        <div class="work-panel-copy"><span class="work-panel-number">03</span><p class="work-kicker">Commercial aviation / Sofia</p><h3>Plane Spotting</h3><p class="work-summary">Aircraft, liveries, light, and movement around the airport.</p></div>
-                    </a>
-                    <a class="work-panel" id="topic-boeing-787" href="./aviation/boeing-787-dreamliner/" data-flickr-album="72177720329109853">
-                        <img src="https://live.staticflickr.com/65535/54794410654_3da032fb5f_b.jpg" alt="Boeing 787 Dreamliner aircraft" width="1024" height="683" loading="lazy" />
-                        <div class="work-panel-copy"><span class="work-panel-number">04</span><p class="work-kicker">Aircraft study</p><h3>Boeing 787 Dreamliner</h3><p class="work-summary">A close study of the Dreamliner’s form, details, and presence.</p></div>
-                    </a>
-                    <a class="work-panel" id="topic-bias-2025" href="./aviation/bias-2025/" data-flickr-album="72177720335077816">
-                        <img src="https://live.staticflickr.com/65535/54986977070_ff81294f3b_b.jpg" alt="Flying display at BIAS 2025" width="1024" height="683" loading="lazy" />
-                        <div class="work-panel-copy"><span class="work-panel-number">05</span><p class="work-kicker">Bucharest International Air Show</p><h3>BIAS 2025</h3><p class="work-summary">A photographic record of the displays, aircraft, and atmosphere.</p></div>
-                    </a>
-                </div>
-
-                <div class="work-group">
-                    <header class="work-group-header"><p>03 / Topics</p><h2>Transport</h2></header>
-                    <a class="work-panel" id="topic-bus-spotting" href="./transport/bus-spotting/" data-flickr-album="72177720335074322">
-                        <img src="https://live.staticflickr.com/65535/55127299738_d27ffdf46f_b.jpg" alt="Bus photographed in the city" width="1024" height="683" loading="lazy" />
-                        <div class="work-panel-copy"><span class="work-panel-number">06</span><p class="work-kicker">Street</p><h3>Bus Spotting</h3><p class="work-summary">Buses, routes, details, and movement through the city.</p></div>
-                    </a>
-                    <a class="work-panel" id="topic-train-spotting" href="./transport/train-spotting/" data-flickr-album="72177720335074347">
-                        <img src="https://live.staticflickr.com/65535/55127299563_a228bd1d8b_b.jpg" alt="Train and railway scene" width="1024" height="683" loading="lazy" />
-                        <div class="work-panel-copy"><span class="work-panel-number">07</span><p class="work-kicker">Rail</p><h3>Train Spotting</h3><p class="work-summary">Railway machines, stations, and journeys in motion.</p></div>
-                    </a>
-                </div>
-
-                <div class="work-group">
-                    <header class="work-group-header"><p>04 / Topics</p><h2>Nature &amp; Sky</h2></header>
-                    <a class="work-panel" id="topic-animals" href="./nature-sky/animals/" data-flickr-album="72177720335068815">
-                        <img src="https://live.staticflickr.com/65535/55107266995_de84884e66_b.jpg" alt="Animal photographed in its environment" width="1024" height="683" loading="lazy" />
-                        <div class="work-panel-copy"><span class="work-panel-number">08</span><p class="work-kicker">Wildlife</p><h3>Animals</h3><p class="work-summary">Encounters with animals, observed with patience and attention.</p></div>
-                    </a>
-                    <a class="work-panel" id="topic-landscape" href="./nature-sky/landscape/" data-flickr-album="72177720335074352">
-                        <img src="https://live.staticflickr.com/65535/55096336497_fa47a6bab0_b.jpg" alt="Landscape and changing natural light" width="1024" height="683" loading="lazy" />
-                        <div class="work-panel-copy"><span class="work-panel-number">09</span><p class="work-kicker">Place</p><h3>Landscape</h3><p class="work-summary">Open views, changing light, and the shape of place.</p></div>
-                    </a>
-                    <a class="work-panel" id="topic-space" href="./nature-sky/space/" data-flickr-album="72177720335099599">
-                        <img src="https://live.staticflickr.com/65535/54658923942_bb5ebafea3_b.jpg" alt="Night sky and space observation" width="1024" height="683" loading="lazy" />
-                        <div class="work-panel-copy"><span class="work-panel-number">10</span><p class="work-kicker">Night sky</p><h3>Space</h3><p class="work-summary">Photographs looking beyond the horizon and into the night sky.</p></div>
-                    </a>
-                </div>
-
-                <div class="work-group">
-                    <header class="work-group-header"><p>05 / Topics</p><h2>Visual Studies</h2></header>
-                    <a class="work-panel" id="topic-architecture" href="./visual-studies/architecture/" data-flickr-album="72177720332351924">
-                        <img src="https://live.staticflickr.com/65535/55126233497_ca88b9a7fb_b.jpg" alt="Architectural structure and geometry" width="1024" height="683" loading="lazy" />
-                        <div class="work-panel-copy"><span class="work-panel-number">11</span><p class="work-kicker">Built space</p><h3>Architecture</h3><p class="work-summary">Structures, surfaces, and the geometry of built space.</p></div>
-                    </a>
-                    <a class="work-panel" id="topic-analog" href="./visual-studies/analog-photography/" data-flickr-album="72177720335074357">
-                        <img src="https://live.staticflickr.com/65535/55156715645_b2ceea6297_b.jpg" alt="Analog photograph made on film" width="1024" height="683" loading="lazy" />
-                        <div class="work-panel-copy"><span class="work-panel-number">12</span><p class="work-kicker">Film</p><h3>Analog Photography</h3><p class="work-summary">Film photography and the slower rhythm of making images.</p></div>
-                    </a>
+                <div class="viewer-footer">
+                    <p class="viewer-caption">
+                        A1 Motor Park ·
+                        <a href="/photography/motorsports/a1-motor-park/"> View collection </a>
+                    </p>
+                    <div class="viewer-controls">
+                        <button class="icon-button viewer-previous" type="button" aria-label="Previous collection">
+                            ←
+                        </button>
+                        <span class="viewer-count" aria-live="polite"> 1 / 12 </span>
+                        <button class="icon-button viewer-next" type="button" aria-label="Next collection">→</button>
+                        <button class="thumb-toggle" type="button" aria-expanded="false">Thumbnails</button>
+                    </div>
+                    <div class="thumbnail-tray" hidden>
+                        <button
+                            type="button"
+                            aria-label="Show A1 Motor Park"
+                            data-title="A1 Motor Park"
+                            data-href="/photography/motorsports/a1-motor-park/"
+                            data-src="https://live.staticflickr.com/65535/55455662862_80f8081b91_b.jpg"
+                        >
+                            <img
+                                src="https://live.staticflickr.com/65535/55455662862_80f8081b91_q.jpg"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Show Red Bull Showrun"
+                            data-title="Red Bull Showrun"
+                            data-href="/photography/motorsports/red-bull-showrun/"
+                            data-src="https://live.staticflickr.com/65535/54629524534_3c13916932_b.jpg"
+                        >
+                            <img
+                                src="https://live.staticflickr.com/65535/54629524534_3c13916932_q.jpg"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Show Plane Spotting"
+                            data-title="Plane Spotting"
+                            data-href="/photography/aviation/plane-spotting/"
+                            data-src="https://live.staticflickr.com/65535/55107271800_dddc9fe4a7_b.jpg"
+                        >
+                            <img
+                                src="https://live.staticflickr.com/65535/55107271800_dddc9fe4a7_q.jpg"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Show Boeing 787 Dreamliner"
+                            data-title="Boeing 787 Dreamliner"
+                            data-href="/photography/aviation/boeing-787-dreamliner/"
+                            data-src="https://live.staticflickr.com/65535/54794410654_3da032fb5f_b.jpg"
+                        >
+                            <img
+                                src="https://live.staticflickr.com/65535/54794410654_3da032fb5f_q.jpg"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Show BIAS 2025"
+                            data-title="BIAS 2025"
+                            data-href="/photography/aviation/bias-2025/"
+                            data-src="https://live.staticflickr.com/65535/54986977070_ff81294f3b_b.jpg"
+                        >
+                            <img
+                                src="https://live.staticflickr.com/65535/54986977070_ff81294f3b_q.jpg"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Show Bus Spotting"
+                            data-title="Bus Spotting"
+                            data-href="/photography/transport/bus-spotting/"
+                            data-src="https://live.staticflickr.com/65535/55127299738_d27ffdf46f_b.jpg"
+                        >
+                            <img
+                                src="https://live.staticflickr.com/65535/55127299738_d27ffdf46f_q.jpg"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Show Train Spotting"
+                            data-title="Train Spotting"
+                            data-href="/photography/transport/train-spotting/"
+                            data-src="https://live.staticflickr.com/65535/55127299563_a228bd1d8b_b.jpg"
+                        >
+                            <img
+                                src="https://live.staticflickr.com/65535/55127299563_a228bd1d8b_q.jpg"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Show Animals"
+                            data-title="Animals"
+                            data-href="/photography/nature-sky/animals/"
+                            data-src="https://live.staticflickr.com/65535/55107266995_de84884e66_b.jpg"
+                        >
+                            <img
+                                src="https://live.staticflickr.com/65535/55107266995_de84884e66_q.jpg"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Show Landscape"
+                            data-title="Landscape"
+                            data-href="/photography/nature-sky/landscape/"
+                            data-src="https://live.staticflickr.com/65535/55096336497_fa47a6bab0_b.jpg"
+                        >
+                            <img
+                                src="https://live.staticflickr.com/65535/55096336497_fa47a6bab0_q.jpg"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Show Space"
+                            data-title="Space"
+                            data-href="/photography/nature-sky/space/"
+                            data-src="https://live.staticflickr.com/65535/54658923942_bb5ebafea3_b.jpg"
+                        >
+                            <img
+                                src="https://live.staticflickr.com/65535/54658923942_bb5ebafea3_q.jpg"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Show Architecture"
+                            data-title="Architecture"
+                            data-href="/photography/visual-studies/architecture/"
+                            data-src="https://live.staticflickr.com/65535/55126233497_ca88b9a7fb_b.jpg"
+                        >
+                            <img
+                                src="https://live.staticflickr.com/65535/55126233497_ca88b9a7fb_q.jpg"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Show Analog Photography"
+                            data-title="Analog Photography"
+                            data-href="/photography/visual-studies/analog-photography/"
+                            data-src="https://live.staticflickr.com/65535/55156715645_b2ceea6297_b.jpg"
+                        >
+                            <img
+                                src="https://live.staticflickr.com/65535/55156715645_b2ceea6297_q.jpg"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </button>
+                    </div>
+                    <p class="viewer-message" aria-live="polite" hidden></p>
                 </div>
             </section>
         </main>
-
         <footer class="portfolio-footer">
-            <span>© 2026 Sevcan Alkan. All rights reserved.</span>
-            <nav class="footer-links" aria-label="Social profiles">
-                <a href="https://www.instagram.com/sevcan.alkan/" target="_blank" rel="noopener noreferrer">Instagram</a>
-                <a href="https://www.tiktok.com/@alkan.sevcan" target="_blank" rel="noopener noreferrer">TikTok</a>
-                <a href="https://unsplash.com/@sevcanalkan" target="_blank" rel="noopener noreferrer">Unsplash</a>
-                <a href="https://www.flickr.com/photos/sevcan-alkan/" target="_blank" rel="noopener noreferrer">Flickr</a>
-                <a href="https://circuit-insider.com/en/creators/sevcan-alkan" target="_blank" rel="noopener noreferrer">Circuit Insider</a>
-                <a href="https://www.facebook.com/SevcanALKANN" target="_blank" rel="noopener noreferrer">Facebook</a>
-                <a href="https://x.com/Sevcan_ALKAN" target="_blank" rel="noopener noreferrer">X</a>
-            </nav>
+            <span> © 2026 Sevcan Alkan. All rights reserved. </span>
         </footer>
         <script src="./portfolio.js"></script>
     </body>
