@@ -332,12 +332,6 @@
             if (count) {
                 count.textContent = activeIndex + 1 + " / " + items.length;
             }
-            if (previous) {
-                previous.disabled = activeIndex === 0;
-            }
-            if (next) {
-                next.disabled = activeIndex === items.length - 1;
-            }
             if (tray) {
                 Array.from(tray.children).forEach(function (button, index) {
                     button.setAttribute("aria-current", String(index === activeIndex));
@@ -384,12 +378,12 @@
         }
 
         function move(step) {
-            const target = activeIndex + step;
-
-            if (target >= 0 && target < items.length) {
-                activeIndex = target;
-                render();
+            if (items.length === 0) {
+                return;
             }
+
+            activeIndex = (activeIndex + step + items.length) % items.length;
+            render();
         }
 
         function bindThumbnailButtons() {
