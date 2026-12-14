@@ -265,6 +265,7 @@
         const frame = shell.querySelector(".viewer-frame");
         const feedStatus = shell.querySelector(".series-status");
         const status = shell.querySelector(".viewer-message") || document.createElement("p");
+        const position = document.createElement("div");
         const albumId = document.body.dataset.flickrAlbum;
         const albumUrl = document.body.dataset.albumUrl || "/photography/";
         const seriesTitle = document.body.dataset.seriesTitle || "Photography";
@@ -283,6 +284,11 @@
         status.setAttribute("aria-live", "polite");
         status.hidden = true;
         frame.appendChild(status);
+        position.className = "viewer-position";
+        position.setAttribute("role", "status");
+        position.setAttribute("aria-live", "polite");
+        position.setAttribute("aria-atomic", "true");
+        caption.insertAdjacentElement("afterend", position);
         if (feedStatus) {
             feedStatus.setAttribute("role", "status");
         }
@@ -332,6 +338,18 @@
             if (count) {
                 count.textContent = activeIndex + 1 + " / " + items.length;
             }
+            position.setAttribute("aria-label", "Image " + (activeIndex + 1) + " of " + items.length);
+            position.replaceChildren();
+            items.forEach(function (_item, index) {
+                const number = document.createElement("span");
+
+                number.textContent = String(index + 1);
+                number.setAttribute("aria-hidden", "true");
+                if (index === activeIndex) {
+                    number.setAttribute("aria-current", "true");
+                }
+                position.appendChild(number);
+            });
             if (tray) {
                 Array.from(tray.children).forEach(function (button, index) {
                     button.setAttribute("aria-current", String(index === activeIndex));
@@ -382,7 +400,7 @@
                 return;
             }
 
-            activeIndex = (activeIndex + step + items.length) % items.length;
+            activeIndex = ((activeIndex + step) % items.length + items.length) % items.length;
             render();
         }
 
@@ -420,8 +438,21 @@
                 toggle.title = opening ? "Hide thumbnails" : "Show thumbnails";
             });
         }
-        shell.addEventListener("keydown", function (event) {
-            if (event.target !== shell || event.altKey || event.ctrlKey || event.metaKey) {
+        document.addEventListener("keydown", function (event) {
+            const target = event.target;
+            const isEditable =
+                target &&
+                ((typeof target.matches === "function" && target.matches("input, textarea, select")) ||
+                    target.isContentEditable);
+
+            if (
+                event.defaultPrevented ||
+                event.isComposing ||
+                event.altKey ||
+                event.ctrlKey ||
+                event.metaKey ||
+                isEditable
+            ) {
                 return;
             }
             if (event.key === "ArrowLeft") {

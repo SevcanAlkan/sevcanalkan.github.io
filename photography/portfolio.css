@@ -288,8 +288,8 @@ main,
     min-height: 4.5rem;
     padding-top: 0.8rem;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
     align-items: start;
 }
 
@@ -304,6 +304,33 @@ main,
     color: var(--ink);
     font-weight: 600;
     text-underline-offset: 0.2rem;
+}
+
+.viewer-position {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    gap: 0.55rem;
+    overflow-x: auto;
+    color: #aaa;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    scrollbar-width: none;
+}
+
+.viewer-position::-webkit-scrollbar {
+    display: none;
+}
+
+.viewer-position span {
+    flex: 0 0 auto;
+}
+
+.viewer-position span[aria-current="true"] {
+    color: var(--ink);
+    font-weight: 600;
 }
 
 .viewer-controls {
