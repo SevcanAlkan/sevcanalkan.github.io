@@ -270,8 +270,10 @@
         const seriesTitle = document.body.dataset.seriesTitle || "Photography";
         const limit = Number.parseInt(document.body.dataset.photoLimit || "24", 10);
         const isSelectedWork = shell.classList.contains("selected-work");
-        tray.id = "viewerThumbnails";
-        toggle.setAttribute("aria-controls", tray.id);
+        if (tray && toggle) {
+            tray.id = "viewerThumbnails";
+            toggle.setAttribute("aria-controls", tray.id);
+        }
         let items = [{ title: image.alt, link: albumUrl, media: { m: image.currentSrc || image.src } }];
         let activeIndex = 0;
         let renderGeneration = 0;
@@ -327,12 +329,20 @@
                 caption.textContent = label;
             }
 
-            count.textContent = activeIndex + 1 + " / " + items.length;
-            previous.disabled = activeIndex === 0;
-            next.disabled = activeIndex === items.length - 1;
-            Array.from(tray.children).forEach(function (button, index) {
-                button.setAttribute("aria-current", String(index === activeIndex));
-            });
+            if (count) {
+                count.textContent = activeIndex + 1 + " / " + items.length;
+            }
+            if (previous) {
+                previous.disabled = activeIndex === 0;
+            }
+            if (next) {
+                next.disabled = activeIndex === items.length - 1;
+            }
+            if (tray) {
+                Array.from(tray.children).forEach(function (button, index) {
+                    button.setAttribute("aria-current", String(index === activeIndex));
+                });
+            }
         }
 
         function render() {
@@ -383,6 +393,10 @@
         }
 
         function bindThumbnailButtons() {
+            if (!tray) {
+                return;
+            }
+
             Array.from(tray.querySelectorAll("button")).forEach(function (button, index) {
                 button.type = "button";
                 button.setAttribute("aria-label", "Show " + (items[index].title || "photograph " + (index + 1)));
@@ -393,19 +407,25 @@
             });
         }
 
-        previous.addEventListener("click", function () {
-            move(-1);
-        });
-        next.addEventListener("click", function () {
-            move(1);
-        });
-        toggle.addEventListener("click", function () {
-            const opening = tray.hidden;
-            tray.hidden = !opening;
-            toggle.setAttribute("aria-expanded", String(opening));
-            toggle.setAttribute("aria-label", opening ? "Hide thumbnails" : "Show thumbnails");
-            toggle.title = opening ? "Hide thumbnails" : "Show thumbnails";
-        });
+        if (previous) {
+            previous.addEventListener("click", function () {
+                move(-1);
+            });
+        }
+        if (next) {
+            next.addEventListener("click", function () {
+                move(1);
+            });
+        }
+        if (toggle && tray) {
+            toggle.addEventListener("click", function () {
+                const opening = tray.hidden;
+                tray.hidden = !opening;
+                toggle.setAttribute("aria-expanded", String(opening));
+                toggle.setAttribute("aria-label", opening ? "Hide thumbnails" : "Show thumbnails");
+                toggle.title = opening ? "Hide thumbnails" : "Show thumbnails";
+            });
+        }
         shell.addEventListener("keydown", function (event) {
             if (event.target !== shell || event.altKey || event.ctrlKey || event.metaKey) {
                 return;
@@ -461,26 +481,28 @@
 
                 items = photos;
                 activeIndex = 0;
-                tray.innerHTML = "";
-                items.forEach(function (item, index) {
-                    const button = document.createElement("button");
-                    const thumbnail = document.createElement("img");
-                    const source = item.media && item.media.m;
+                if (tray) {
+                    tray.innerHTML = "";
+                    items.forEach(function (item, index) {
+                        const button = document.createElement("button");
+                        const thumbnail = document.createElement("img");
+                        const source = item.media && item.media.m;
 
-                    button.type = "button";
-                    button.setAttribute("aria-label", "Show photograph " + (index + 1));
-                    thumbnail.alt = "";
-                    thumbnail.loading = "lazy";
-                    if (source) {
-                        thumbnail.onerror = function () {
-                            thumbnail.onerror = null;
-                            thumbnail.src = source;
-                        };
-                        thumbnail.src = sizedImage(source, "q");
-                    }
-                    button.appendChild(thumbnail);
-                    tray.appendChild(button);
-                });
+                        button.type = "button";
+                        button.setAttribute("aria-label", "Show photograph " + (index + 1));
+                        thumbnail.alt = "";
+                        thumbnail.loading = "lazy";
+                        if (source) {
+                            thumbnail.onerror = function () {
+                                thumbnail.onerror = null;
+                                thumbnail.src = source;
+                            };
+                            thumbnail.src = sizedImage(source, "q");
+                        }
+                        button.appendChild(thumbnail);
+                        tray.appendChild(button);
+                    });
+                }
                 bindThumbnailButtons();
                 feedStatus.hidden = true;
                 render();
