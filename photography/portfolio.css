@@ -504,6 +504,25 @@ main > .series-status {
     margin-top: 5rem;
 }
 
+.about-credit {
+    margin-top: 4rem;
+    padding-top: 1rem;
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.about-credit h2,
+.about-credit p {
+    margin: 0;
+}
+
+.about-credit h2 {
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
 .contact-email {
     display: inline-block;
     margin-top: 3rem;
@@ -637,7 +656,8 @@ main > .series-status {
         min-height: 14rem;
     }
     .about-fact,
-    .simple-section {
+    .simple-section,
+    .about-credit {
         grid-template-columns: 1fr;
     }
     .portfolio-footer {
